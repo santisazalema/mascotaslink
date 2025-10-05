@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MascotaLink - Listado de Citas</title>
+    <style>
+        body {
+            background: linear-gradient(120deg, #f5e0c5 60%, #afeaf2 100%);
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .container {
+            background: #fffbe8cc;
+            border-radius: 18px;
+            margin: 30px auto;
+            max-width: 850px;
+            box-shadow: 0 0 18px rgba(0,0,0,0.15);
+            padding: 35px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.8em;
+            color: #20a97a;
+            margin-bottom: 7px;
+            letter-spacing: 2px;
+        }
+        h2 {
+            color: #425ea6;
+            text-align: center;
+            font-size: 1.3em;
+        }
+        .menu {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .menu a {
+            color: #ca8627;
+            background: #fff1d9;
+            padding: 9px 22px;
+            border-radius: 15px;
+            margin: 0 9px;
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 1px 1px 10px #e6c7a4;
+            transition: background 0.3s;
+        }
+        .menu a:hover {
+            background: #fff7e1;
+        }
+        .pets {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 18px 0 32px 0;
+        }
+        .pet-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 80px;
+            box-shadow: 0 0 11px #ddd;
+            border: 4px solid #f5e0c5;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 27px;
+        }
+        th, td {
+            border: 1px solid #9bd9e3;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #d2f6ef;
+            color: #20a97a;
+        }
+        td {
+            background: #f8fafc;
+        }
+        /* Responsive */
+        @media (max-width: 700px) {
+            .pets { flex-direction: column; align-items: center; }
+            .container { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MascotaLink</h1>
+        <h2>¡Gestiona y agenda citas para tus mascotas!</h2>
+        <div class="menu">
+            <a href="{{ url_for('nuevo_usuario') }}">Nuevo Usuario</a>
+            <a href="{{ url_for('nueva_cita') }}">Agendar Nueva Cita</a>
+            <a href="{{ url_for('ver_usuarios') }}">Ver Usuarios</a>
+            <a href="{{ url_for('ver_mascotas') }}">Ver Mascotas</a>
+        </div>
+        <div class="pets">
+            <img src="{{ url_for('static', filename='dog.jpg') }}" alt="Perro" class="pet-img">
+            <img src="{{ url_for('static', filename='cat.jpg') }}" alt="Gato" class="pet-img">
+            <img src="{{ url_for('static', filename='rabbit.jpg') }}" alt="Conejo" class="pet-img">
+        </div>
+        <h2>Listado de Citas</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Mascota ID</th>
+                <th>Servicio</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Estado</th>
+            </tr>
+            {% for cita in citas %}
+            <tr>
+                <td>{{ cita.id }}</td>
+                <td>{{ cita.mascota_id }}</td>
+                <td>{{ cita.servicio }}</td>
+                <td>{{ cita.fecha }}</td>
+                <td>{{ cita.hora }}</td>
+                <td>{{ cita.estado }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

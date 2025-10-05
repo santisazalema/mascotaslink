@@ -1,0 +1,13 @@
+<!-- templates/nueva_mascota.html -->
+<h2>Nueva Mascota</h2>
+{% if error %}
+    <p style="color:red">{{error}}</p>
+{% endif %}
+<form method="post">
+    Nombre: <input type="text" name="nombre" required><br>
+    Especie: <input type="text" name="especie" required><br>
+    Raza: <input type="text" name="raza" required><br>
+    Edad: <input type="number" name="edad" required><br>
+    <input type="submit" value="Registrar Mascota">
+</form>
+<a href="{{ url_for('ver_usuarios') }}">Volver</a>
